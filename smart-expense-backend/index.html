@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinSight - Smart Expense Tracking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-shape shape-one"></div>
+  <div class="bg-shape shape-two"></div>
+  <div class="bg-shape shape-three"></div>
+
+  <div class="app-shell">
+    <!-- FEATURE START: Authentication -->
+    <section class="auth-screen" id="auth-screen">
+      <div class="auth-card app-card fade-in">
+        <div class="brand-lockup">
+          <div class="logo-badge"><i class="fa-solid fa-chart-pie"></i></div>
+          <div>
+            <span class="eyebrow">FinSight</span>
+            <h1>Smart Insights for Smarter Spending</h1>
+          </div>
+        </div>
+        <p class="intro-copy">
+          A professional fintech-style expense tracker with reports, wallet simulation,
+          savings goals, smart tips, advisors, and chat assistance.
+        </p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication tabs">
+          <button class="tab-btn active" type="button" data-auth-tab="login">Login</button>
+          <button class="tab-btn" type="button" data-auth-tab="signup">Sign Up</button>
+        </div>
+
+        <form class="auth-form active" id="login-form" novalidate>
+          <label>
+            <span>Email</span>
+            <input type="email" id="login-email" placeholder="Enter your email">
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="login-password" placeholder="Enter your password">
+          </label>
+          <button class="primary-btn" type="submit">Login</button>
+        </form>
+
+        <form class="auth-form" id="signup-form" novalidate>
+          <label>
+            <span>Email</span>
+            <input type="email" id="signup-email" placeholder="Create your email">
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="signup-password" placeholder="Create a password">
+          </label>
+          <button class="primary-btn" type="submit">Create Account</button>
+        </form>
+      </div>
+    </section>
+    <!-- FEATURE END: Authentication -->
+
+    <section class="app-screen hidden" id="app-screen">
+      <header class="topbar app-card">
+        <div class="brand-lockup header-brand">
+          <div class="logo-badge"><i class="fa-solid fa-chart-pie"></i></div>
+          <div>
+            <h2>FinSight</h2>
+            <p>Smart Insights for Smarter Spending</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-btn" id="theme-toggle" type="button">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+            Theme
+          </button>
+          <button class="ghost-btn" id="logout-top-btn" type="button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <div class="mobile-nav app-card">
+        <button class="ghost-btn wide-btn" id="mobile-nav-btn" type="button">
+          <i class="fa-solid fa-bars"></i>
+          Menu
+        </button>
+      </div>
+
+      <div class="layout-grid">
+        <aside class="sidebar app-card" id="sidebar">
+          <div class="sidebar-brand">
+            <div class="logo-badge"><i class="fa-solid fa-chart-pie"></i></div>
+            <div>
+              <h3>FinSight</h3>
+              <p id="welcome-message">Welcome</p>
+            </div>
+          </div>
+
+          <nav class="nav-list" aria-label="Main navigation">
+            <button class="nav-btn active" type="button" data-section="dashboard"><i class="fa-solid fa-table-columns"></i>Dashboard</button>
+            <button class="nav-btn" type="button" data-section="expenses"><i class="fa-solid fa-plus"></i>Add Expense</button>
+            <button class="nav-btn" type="button" data-section="reports"><i class="fa-solid fa-chart-column"></i>Reports</button>
+            <button class="nav-btn" type="button" data-section="wallet"><i class="fa-solid fa-wallet"></i>Wallet</button>
+            <button class="nav-btn" type="button" data-section="goals"><i class="fa-solid fa-bullseye"></i>Goals</button>
+            <button class="nav-btn" type="button" data-section="advisors"><i class="fa-solid fa-user-tie"></i>Advisors</button>
+            <button class="nav-btn" type="button" data-section="chat"><i class="fa-solid fa-comments"></i>Chat</button>
+            <button class="nav-btn" type="button" data-section="profile"><i class="fa-solid fa-user"></i>Profile</button>
+          </nav>
+
+          <div class="sidebar-meter">
+            <span>Budget Usage</span>
+            <div class="progress-track"><div class="progress-bar" id="sidebar-budget-bar"></div></div>
+            <strong id="sidebar-budget-text">0% used</strong>
+          </div>
+        </aside>
+
+        <main class="main-content">
+          <!-- FEATURE START: Dashboard -->
+          <section class="content-section active-section fade-in" id="section-dashboard">
+            <div class="hero-card app-card">
+              <div>
+                <p class="eyebrow">Dashboard Overview</p>
+                <h1>See your expenses, budget, wallet, and goals in one place.</h1>
+                <p class="hero-copy">
+                  FinSight combines personal finance tracking with smart insights, clean
+                  analytics, and demo-ready fintech presentation.
+                </p>
+              </div>
+              <div class="hero-stat">
+                <span>Activity Records</span>
+                <strong id="hero-activity-count">0</strong>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card app-card">
+                <span>Total Expenses</span>
+                <strong id="total-expenses">Rs 0.00</strong>
+                <p>Combined total of your saved transactions.</p>
+              </article>
+              <article class="stat-card app-card success-surface">
+                <span>Remaining Budget</span>
+                <strong id="remaining-budget">Rs 0.00</strong>
+                <p>Calculated from your monthly budget.</p>
+              </article>
+              <article class="stat-card app-card">
+                <span>Wallet Balance</span>
+                <strong id="wallet-balance-card">Rs 0.00</strong>
+                <p>Demo wallet balance available for simulated use.</p>
+              </article>
+            </div>
+
+            <div class="grid-two">
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Category Breakdown</h3>
+                    <p>Food, travel, bills, shopping, and others.</p>
+                  </div>
+                </div>
+                <div class="stack-list" id="category-breakdown"></div>
+              </article>
+
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Recent Transactions</h3>
+                    <p>The latest expenses added to your account.</p>
+                  </div>
+                </div>
+                <div class="stack-list" id="recent-transactions"></div>
+              </article>
+            </div>
+
+            <div class="grid-two">
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Smart Savings Tips</h3>
+                    <p>AI-style rules generated from your spending patterns.</p>
+                  </div>
+                </div>
+                <div class="tip-list" id="smart-tips"></div>
+              </article>
+
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Investment Recommendation</h3>
+                    <p>Basic guidance based on your remaining savings room.</p>
+                  </div>
+                </div>
+                <div class="insight-box" id="investment-tip"></div>
+              </article>
+            </div>
+
+            <article class="panel app-card">
+              <div class="panel-heading">
+                <div>
+                  <h3>Activity Log</h3>
+                  <p>Track key actions across your finance workspace.</p>
+                </div>
+              </div>
+              <div class="stack-list" id="activity-log"></div>
+            </article>
+          </section>
+          <!-- FEATURE END: Dashboard -->
+
+          <!-- FEATURE START: Add Expense -->
+          <section class="content-section" id="section-expenses">
+            <div class="grid-two">
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3 id="expense-form-title">Add Expense</h3>
+                    <p>Track a new spending entry with smart category matching.</p>
+                  </div>
+                </div>
+                <form id="expense-form" class="form-grid" novalidate>
+                  <input type="hidden" id="expense-id">
+                  <label>
+                    <span>Amount</span>
+                    <input type="number" id="expense-amount" min="0" step="0.01" placeholder="Enter amount">
+                  </label>
+                  <label>
+                    <span>Category</span>
+                    <select id="expense-category">
+                      <option value="">Select category</option>
+                      <option value="Food">Food</option>
+                      <option value="Travel">Travel</option>
+                      <option value="Bills">Bills</option>
+                      <option value="Shopping">Shopping</option>
+                      <option value="Others">Others</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Date</span>
+                    <input type="date" id="expense-date">
+                  </label>
+                  <label class="full-span">
+                    <span>Notes</span>
+                    <textarea id="expense-notes" rows="4" placeholder="Example: pizza dinner, uber ride, electricity bill"></textarea>
+                  </label>
+                  <div class="full-span split-row">
+                    <p class="hint-text" id="auto-category-hint">Type notes like "pizza" or "uber" to auto-detect category.</p>
+                    <div class="button-row">
+                      <button class="primary-btn" id="expense-submit-btn" type="submit">Add Expense</button>
+                      <button class="ghost-btn hidden" id="expense-cancel-btn" type="button">Cancel Edit</button>
+                    </div>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Manage Expenses</h3>
+                    <p>Edit or delete expenses anytime.</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="expense-table-body"></tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+          </section>
+          <!-- FEATURE END: Add Expense -->
+
+          <!-- FEATURE START: Reports -->
+          <section class="content-section" id="section-reports">
+            <div class="grid-two reports-grid">
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Reports</h3>
+                    <p>Filter, export, and print your financial records.</p>
+                  </div>
+                </div>
+                <div class="filter-grid">
+                  <label>
+                    <span>Category</span>
+                    <select id="report-category-filter">
+                      <option value="All">All Categories</option>
+                      <option value="Food">Food</option>
+                      <option value="Travel">Travel</option>
+                      <option value="Bills">Bills</option>
+                      <option value="Shopping">Shopping</option>
+                      <option value="Others">Others</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>From</span>
+                    <input type="date" id="report-start-date">
+                  </label>
+                  <label>
+                    <span>To</span>
+                    <input type="date" id="report-end-date">
+                  </label>
+                </div>
+                <div class="stats-grid compact-grid">
+                  <article class="stat-card subtle-card">
+                    <span>Monthly Summary</span>
+                    <strong id="monthly-expense-total">Rs 0.00</strong>
+                  </article>
+                  <article class="stat-card subtle-card success-surface">
+                    <span>Filtered Total</span>
+                    <strong id="filtered-total">Rs 0.00</strong>
+                  </article>
+                </div>
+                <div class="stack-list" id="report-summary"></div>
+                <div class="button-row">
+                  <button class="primary-btn" id="download-csv-btn" type="button">Download CSV</button>
+                  <button class="ghost-btn" id="print-report-btn" type="button">Print PDF</button>
+                </div>
+              </article>
+
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Category Chart</h3>
+                    <p>Canvas chart for category-wise totals.</p>
+                  </div>
+                </div>
+                <canvas id="report-chart" width="720" height="340" aria-label="Expense chart"></canvas>
+              </article>
+            </div>
+          </section>
+          <!-- FEATURE END: Reports -->
+
+          <!-- FEATURE START: Wallet -->
+          <section class="content-section" id="section-wallet">
+            <div class="grid-two">
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Demo Wallet</h3>
+                    <p>Add money or simulate a UPI-style withdrawal.</p>
+                  </div>
+                </div>
+                <div class="wallet-balance-box">
+                  <span>Current Wallet Balance</span>
+                  <strong id="wallet-balance-main">Rs 0.00</strong>
+                </div>
+                <form id="wallet-form" class="form-grid" novalidate>
+                  <label>
+                    <span>Amount</span>
+                    <input type="number" id="wallet-amount" min="0" step="0.01" placeholder="Enter amount">
+                  </label>
+                  <label>
+                    <span>Action</span>
+                    <select id="wallet-action">
+                      <option value="add">Add Money</option>
+                      <option value="withdraw">Withdraw Money</option>
+                    </select>
+                  </label>
+                  <div class="full-span button-row">
+                    <button class="primary-btn" type="submit">Update Wallet</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Wallet Transaction History</h3>
+                    <p>All wallet add and withdraw actions.</p>
+                  </div>
+                </div>
+                <div class="stack-list" id="wallet-history"></div>
+              </article>
+            </div>
+          </section>
+          <!-- FEATURE END: Wallet -->
+
+          <!-- FEATURE START: Goals -->
+          <section class="content-section" id="section-goals">
+            <div class="grid-two">
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Goal Planner</h3>
+                    <p>Set your savings target and monitor progress.</p>
+                  </div>
+                </div>
+                <form id="goal-form" class="inline-form" novalidate>
+                  <label>
+                    <span>Savings Goal</span>
+                    <input type="number" id="goal-amount" min="0" step="0.01" placeholder="Enter goal amount">
+                  </label>
+                  <button class="primary-btn" type="submit">Save Goal</button>
+                </form>
+                <div class="goal-block">
+                  <div class="split-row">
+                    <span>Goal Progress</span>
+                    <strong id="goal-progress-text">0%</strong>
+                  </div>
+                  <div class="progress-track large-track"><div class="progress-bar" id="goal-progress-bar"></div></div>
+                  <p class="muted-copy" id="goal-summary">Set a goal to start tracking your savings progress.</p>
+                </div>
+              </article>
+
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Goal Insight</h3>
+                    <p>See how your budget and wallet support the goal.</p>
+                  </div>
+                </div>
+                <div class="insight-box" id="goal-insight"></div>
+              </article>
+            </div>
+          </section>
+          <!-- FEATURE END: Goals -->
+
+          <!-- FEATURE START: Advisors -->
+          <section class="content-section" id="section-advisors">
+            <article class="panel app-card">
+              <div class="panel-heading">
+                <div>
+                  <h3>Advisor Module</h3>
+                  <p>Premium-only trusted financial advisor listings.</p>
+                </div>
+              </div>
+              <div class="advisor-grid" id="advisor-grid"></div>
+            </article>
+          </section>
+          <!-- FEATURE END: Advisors -->
+
+          <!-- FEATURE START: Chat -->
+          <section class="content-section" id="section-chat">
+            <div class="grid-two">
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Chat Assistant</h3>
+                    <p>Ask common finance questions and get intelligent preset replies.</p>
+                  </div>
+                </div>
+                <div class="button-row quick-chat-actions">
+                  <button class="ghost-btn chat-prompt-btn" type="button" data-prompt="Where am I spending more?">Where am I spending more?</button>
+                  <button class="ghost-btn chat-prompt-btn" type="button" data-prompt="How can I save money?">How can I save money?</button>
+                  <button class="ghost-btn chat-prompt-btn" type="button" data-prompt="What is my wallet balance?">What is my wallet balance?</button>
+                </div>
+                <form id="chat-form" class="inline-form" novalidate>
+                  <label>
+                    <span>Your Question</span>
+                    <input type="text" id="chat-input" placeholder="Ask about spending, wallet, savings, or budget">
+                  </label>
+                  <button class="primary-btn" type="submit">Send</button>
+                </form>
+              </article>
+
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Conversation</h3>
+                    <p>Predefined assistant responses using your saved data.</p>
+                  </div>
+                </div>
+                <div class="chat-window" id="chat-window"></div>
+              </article>
+            </div>
+          </section>
+          <!-- FEATURE END: Chat -->
+
+          <!-- FEATURE START: Profile -->
+          <section class="content-section" id="section-profile">
+            <div class="grid-two">
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Profile</h3>
+                    <p>Manage your settings, budget, and appearance.</p>
+                  </div>
+                </div>
+                <div class="profile-row">
+                  <div class="profile-avatar" id="profile-avatar">F</div>
+                  <div>
+                    <h4 id="profile-name">FinSight User</h4>
+                    <p id="profile-email">user@example.com</p>
+                  </div>
+                </div>
+                <form id="budget-form" class="inline-form" novalidate>
+                  <label>
+                    <span>Monthly Budget</span>
+                    <input type="number" id="monthly-budget" min="0" step="0.01" placeholder="Set monthly budget">
+                  </label>
+                  <button class="primary-btn" type="submit">Save Budget</button>
+                </form>
+                <div class="split-row">
+                  <span>Budget Usage</span>
+                  <strong id="budget-usage-text">0%</strong>
+                </div>
+                <div class="progress-track large-track"><div class="progress-bar" id="budget-usage-bar"></div></div>
+                <div class="insight-box" id="budget-suggestion-box"></div>
+              </article>
+
+              <article class="panel app-card">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Preferences</h3>
+                    <p>Theme and planning support for your demo.</p>
+                  </div>
+                </div>
+                <div class="prefs-list">
+                  <div class="pref-card">
+                    <strong>Dark Mode</strong>
+                    <p>Save your theme preference in localStorage.</p>
+                    <button class="ghost-btn" id="theme-toggle-profile" type="button">Toggle Theme</button>
+                  </div>
+                  <div class="pref-card">
+                    <strong>Budget Planning Suggestion</strong>
+                    <p id="planning-tip-text">Set a budget to unlock tailored category planning.</p>
+                  </div>
+                  <div class="pref-card">
+                    <strong>Project Demo Note</strong>
+                    <p>Use the wallet, reports, advisors, and chat modules to showcase complete SPA flow.</p>
+                  </div>
+                  <button class="ghost-btn" id="logout-profile-btn" type="button">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+          <!-- FEATURE END: Profile -->
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
